@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Strength Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+  <div class="container">
+    <h1>Password Strength Analyzer</h1>
+
+    <form method="POST">
+      <input type="text" name="password" placeholder="Ingresa tu contraseña..." required>
+      <button type="submit" name="check">Analizar</button>
+      <button type="submit" name="generate">Generar segura</button>
+    </form>
+
+    {% if generated_password %}
+      <p><strong>Contraseña generada:</strong> {{ generated_password }}</p>
+    {% endif %}
+
+    {% if result %}
+      <div class="result">
+        <h3>Resultado: {{ result.strength }}</h3>
+        <ul>
+          {% for fb in result.feedback %}
+            <li>{{ fb }}</li>
+          {% endfor %}
+        </ul>
+        <p><strong>Hash bcrypt:</strong> {{ result.hash }}</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
